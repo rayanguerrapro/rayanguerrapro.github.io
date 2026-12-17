@@ -210,6 +210,7 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 .sheet.open .bd{opacity:1}
 .pan{position:relative;width:min(980px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--w);border-radius:22px;box-shadow:0 40px 100px -30px rgba(42,71,117,.5);transform:translateY(30px) scale(.97);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s;overscroll-behavior:contain}
 .sheet.open .pan{transform:none;opacity:1}
+.pan{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .pan .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--c);background:var(--w);cursor:pointer;z-index:2;font:500 22px/1 Inter;color:var(--n)}
 .pan .dg{background:linear-gradient(180deg,var(--p),#fff);padding:28px 20px 8px;border-bottom:1px solid var(--p)}
 .pan .dg svg{display:block;width:100%;height:auto;max-height:46svh}
@@ -419,7 +420,8 @@ const bar=document.getElementById('bar'),fl=document.getElementById('fl');
 const dots=[...document.querySelectorAll('.rail a')],secs=dots.map(d=>document.querySelector(d.getAttribute('href')));
 const txt=document.querySelector('.txt'),view=document.querySelector('.view');
 let lenis=null;
-if(window.Lenis&&!RM){lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+if(window.Lenis&&!RM&&!TOUCH){lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:RM?'auto':'smooth'})}));
 function onScroll(){
 const y=scrollY,H=innerHeight,max=document.documentElement.scrollHeight-H,pr=max>0?y/max:0;
@@ -580,7 +582,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomTo(um*Math.exp(e.deltaY*.
 cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);pu=um;drag=false}},true);
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){e.stopImmediatePropagation();const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd>0)zoomTo(pu*pd/d)}},true);
 const pend=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0};cv.addEventListener('pointerup',pend,true);cv.addEventListener('pointercancel',pend,true);
-if(free)cv.style.touchAction='none';
+
 const v=new THREE.Vector3();
 let el=0,zf=1,um=1;const tgt=new THREE.Vector3(-.4,1.2,-.6);function place(){const b=new THREE.Vector3(9.5,8,11).multiplyScalar(zf*um);const sp=new THREE.Spherical().setFromVector3(b);sp.phi=Math.max(.35,Math.min(1.45,sp.phi-el));const ly=(sc&&sc.ly)||1.1;C.position.setFromSpherical(sp).add(new THREE.Vector3(0,ly-1.1,0));C.lookAt(free?new THREE.Vector3(0,ly,0):tgt)}
 function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;zf=w<h?1.8:(w<520?1.32:.95);place();C.updateProjectionMatrix()}
@@ -903,7 +905,7 @@ document.getElementById('pl').innerHTML=o.l.map(x=>`<li>${x}</li>`).join('');
 const pn=document.getElementById('pn');pn.hidden=!o.x;pn.textContent=o.x||'';
 sheet.classList.add('open');pan.scrollTop=0;lenis&&lenis.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>pan.querySelector('.x').focus(),50)}
 function closeJob(){sheet.classList.remove('open');setTimeout(()=>{if(!sheet.classList.contains('open')&&cur3){cur3.stop();cur3=null}},500);lenis&&lenis.start();document.documentElement.style.overflow='';lastBtn&&lastBtn.focus()}
-document.querySelectorAll('[data-go]').forEach(c=>{const f=()=>{const t=document.querySelector(c.dataset.go);lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'})};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+document.querySelectorAll('[data-go]').forEach(c=>{const f=()=>{const t=document.querySelector(c.dataset.go);if(lenis)lenis.scrollTo(t,{duration:1.6});else{document.documentElement.style.scrollBehavior='auto';scrollTo(0,t.getBoundingClientRect().top+scrollY)}};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
 document.querySelectorAll('[data-open]').forEach(c=>{const f=()=>{lastBtn=c;openJob(c.dataset.open)};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
 document.querySelectorAll('.jobs .j').forEach(b=>b.addEventListener('click',()=>{lastBtn=b;openJob(b.dataset.k)}));
 sheet.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeJob));
