@@ -905,7 +905,8 @@ document.getElementById('pl').innerHTML=o.l.map(x=>`<li>${x}</li>`).join('');
 const pn=document.getElementById('pn');pn.hidden=!o.x;pn.textContent=o.x||'';
 sheet.classList.add('open');pan.scrollTop=0;lenis&&lenis.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>pan.querySelector('.x').focus(),50)}
 function closeJob(){sheet.classList.remove('open');setTimeout(()=>{if(!sheet.classList.contains('open')&&cur3){cur3.stop();cur3=null}},500);lenis&&lenis.start();document.documentElement.style.overflow='';lastBtn&&lastBtn.focus()}
-document.querySelectorAll('[data-go]').forEach(c=>{const f=()=>{const t=document.querySelector(c.dataset.go);if(lenis)lenis.scrollTo(t,{duration:1.6});else{document.documentElement.style.scrollBehavior='auto';scrollTo(0,t.getBoundingClientRect().top+scrollY)}};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+function jumpTo(t){const v=document.getElementById('veil');v.classList.add('on');setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});document.documentElement.style.scrollBehavior='auto';scrollTo(0,y);setTimeout(()=>v.classList.remove('on'),60)},230)}
+document.querySelectorAll('[data-go]').forEach(c=>{const f=()=>{const t=document.querySelector(c.dataset.go);jumpTo(t)};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
 document.querySelectorAll('[data-open]').forEach(c=>{const f=()=>{lastBtn=c;openJob(c.dataset.open)};c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
 document.querySelectorAll('.jobs .j').forEach(b=>b.addEventListener('click',()=>{lastBtn=b;openJob(b.dataset.k)}));
 sheet.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeJob));
@@ -1139,6 +1140,43 @@ size();requestAnimationFrame(frame);
 <script>
 (()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f();
 b.addEventListener('click',()=>{const l=window.__lenis;if(l)l.scrollTo(0,{duration:1.4});else scrollTo({top:0,behavior:'smooth'})})})();
+</script>
+<style>
+#veil{position:fixed;inset:0;z-index:45;background:#F4F7FC;opacity:0;pointer-events:none;transition:opacity .22s}#veil.on{opacity:1}
+.mch{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:rgba(20,30,50,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.mch.on{opacity:1;pointer-events:auto}
+@media(min-width:700px){.mch{place-items:center}}
+.mch .box{width:min(420px,100%);background:#fff;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(20px);transition:transform .25s}
+@media(min-width:700px){.mch .box{border-radius:20px}}
+.mch.on .box{transform:none}
+.mch h4{margin:0 0 4px;font:700 19px Archivo;color:var(--n)}.mch p{margin:0 0 14px;font-size:14px;color:var(--g)}
+.mch a,.mch button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:8px;padding:0 16px;border-radius:12px;border:1.5px solid var(--c);background:#fff;color:var(--n);font:600 16px Inter;text-decoration:none;cursor:pointer;text-align:left}
+.mch i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 13px Inter;font-style:normal;flex:none}
+.mch .cl{justify-content:center;border:0;color:var(--g);font-weight:500;min-height:46px}
+</style>
+<div id="veil" aria-hidden="true"></div>
+<div class="mch" id="mch" role="dialog" aria-modal="true" aria-labelledby="mcht"><div class="box">
+<h4 id="mcht">M'écrire avec…</h4><p id="mcha">rayan.guerra13006@gmail.com</p>
+<a id="mgm" target="_blank" rel="noopener"><i style="background:#EA4335">G</i>Gmail</a>
+<a id="mol" target="_blank" rel="noopener"><i style="background:#0F6CBD">O</i>Outlook</a>
+<a id="mdf"><i style="background:var(--b)">@</i>Application mail du téléphone ou de l'ordinateur</a>
+<button type="button" id="mcp"><i style="background:var(--n)">⧉</i>Copier l'adresse</button>
+<button type="button" class="cl" id="mcl">Annuler</button>
+</div></div>
+<script>
+(()=>{const m=document.getElementById('mch');let last=null;
+const close=()=>{m.classList.remove('on');last&&last.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a||a.closest('.mch'))return;e.preventDefault();last=a;
+const u=new URL(a.href),to=decodeURIComponent(u.pathname),su=u.searchParams.get('subject')||'';
+document.getElementById('mcha').textContent=to;
+document.getElementById('mgm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su);
+document.getElementById('mol').href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(to)+'&subject='+encodeURIComponent(su);
+document.getElementById('mdf').href=a.href;document.getElementById('mcp').lastChild.textContent="Copier l'adresse";
+m.classList.add('on');setTimeout(()=>document.getElementById('mgm').focus(),50)});
+document.getElementById('mcp').addEventListener('click',e=>{const t=document.getElementById('mcha').textContent;const btn=e.currentTarget,done=()=>{btn.lastChild.textContent='Adresse copiée'};navigator.clipboard?navigator.clipboard.writeText(t).then(done,done):done()});
+m.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>setTimeout(close,300)));
+document.getElementById('mcl').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})})();
 </script>
 </body>
 </html>
