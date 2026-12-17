@@ -465,7 +465,7 @@ l:["Maintenance préventive et corrective du contrôle d'accès et de la vidéop
 n:[N(70,70,'door','Porte, bris de glace'),N(70,225,'reader','Lecteur STid'),N(205,150,'ctrl','Contrôleur MP15'),N(205,40,'cam','Caméra',{s:1}),N(340,150,'sw','Switch réseau'),N(480,60,'srv','Stockeur Windows'),N(480,235,'pc','Supervision Genetec')],
 e:[[0,2],[1,2],[2,4],[3,4],[4,5],[4,6]]},
 delta:{k:'CDD de 4 mois',t:'Delta Sertec',r:'Technicien courants forts et courants faibles',d:"Sur le site universitaire La Plateforme, j'ai mis en réseau et paramétré les caméras IP, de la caméra jusqu'à la supervision.",
-l:["Configuration des switchs et routeurs : LAN, VLAN, DNS","Paramétrage des caméras IP Hanwha WiseNet : adressage, flux, enregistrement","Brassage des baies serveurs avant la mise en service vidéo","Lecture des schémas et synoptiques avec le chef de chantier","Supervision sous VPrysm et PCVue, gestion des SIM clients"],
+l:["Activation et paramétrage de lignes mobiles pour des particuliers","Configuration des switchs et routeurs : LAN, VLAN, DNS","Paramétrage des caméras IP Hanwha WiseNet : adressage, flux, enregistrement","Étiquetage et mise en carton des caméras avant leur livraison sur site","Brassage des baies serveurs avant la mise en service vidéo","Lecture des schémas et synoptiques avec le chef de chantier","Supervision sous VPrysm et PCVue, gestion des SIM clients"],
 n:[N(70,60,'cam','Caméra IP Hanwha'),N(70,235,'cam','Caméra IP Hanwha'),N(210,150,'sw','Switch, VLAN'),N(345,150,'baie','Baie brassée'),N(490,60,'rt','Routeur'),N(490,235,'pc','Supervision PCVue')],
 e:[[0,2],[1,2],[2,3],[3,4],[3,5]]},
 sfr:{k:'CDI de 3 ans',t:'SFR Business',r:'Technicien maintenance réseau B2B, support N1+ et N2',d:"Au téléphone avec des clients professionnels, je diagnostiquais à distance leurs liens et leurs équipements, et je coordonnais les techniciens envoyés sur place.",
@@ -815,6 +815,83 @@ return {free:true,spin:'Faites tourner la carte à 360°',tick(t){const e=k=>{k=
 };
 
 // histoire Darty
+function deltaStory(box){
+const NV='#2A4775',BL='#3F61A7',PL='#DEE7F4',LT='#AAC8F0',SK='#F0C9A4',GR='#2fb36b',RD='#E6533C',CB='#C9A26B',CBd='#A9824C';
+const bub=(id,txt,x,y,w)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="${-w/2}" y="-28" width="${w}" height="28" rx="14" fill="#fff" stroke="${BL}" stroke-width="1.5"/><path d="M-6 0l6 9 6-9" fill="#fff" stroke="${BL}" stroke-width="1.5"/><path d="M-5-1h10" stroke="#fff" stroke-width="3"/><text y="-9" text-anchor="middle" style="font:700 14px Inter;fill:${NV}">${txt}</text></g>`;
+// bureau commun
+const desk=`<rect y="-80" width="600" height="400" fill="${PL}"/><rect x="0" y="282" width="600" height="40" fill="#fff" stroke="${LT}" stroke-width="2"/>
+<rect x="60" y="196" width="480" height="12" rx="3" fill="#fff" stroke="${NV}" stroke-width="2"/><path d="M80 208v74M520 208v74" stroke="${NV}" stroke-width="2"/>
+<g transform="translate(250 70)"><rect width="200" height="124" rx="8" fill="${NV}"/><rect x="8" y="8" width="184" height="104" rx="4" fill="#fff"/><rect x="92" y="124" width="16" height="10" fill="${NV}"/><rect x="70" y="134" width="60" height="6" rx="3" fill="${NV}"/></g>
+<g transform="translate(120 282)"><rect x="-26" y="-58" width="52" height="8" rx="3" fill="${NV}"/><path d="M0-50v36M-18-12h36" stroke="${NV}" stroke-width="4"/>
+<path d="M-12-58V-110q0-12 14-12t14 12v52z" fill="${BL}"/><path d="M14-104l52 22" stroke="${BL}" stroke-width="9" stroke-linecap="round"/><circle cx="68" cy="-81" r="5" fill="${SK}"/>
+<circle cx="4" cy="-134" r="12" fill="${SK}"/><path d="M-9-137q13-17 26 0z" fill="${NV}"/></g>`;
+const scr=(id,inner)=>`<g id="${id}" opacity="0" transform="translate(258 78)">${inner}</g>`;
+const head=(t)=>`<rect width="184" height="18" fill="${BL}"/><text x="8" y="13" style="font:700 10px Inter;fill:#fff">${t}</text>`;
+box.innerHTML=`<div class="story"><svg viewBox="0 0 600 320" role="img" aria-label="Histoire animée : activation d'une ligne mobile, paramétrage d'une caméra IP, étiquetage, mise en carton et livraison vers le site client">
+<g id="dA">${desk}
+${scr('sA1',`${head('Activation de ligne mobile')}<text x="10" y="40" style="font:600 10px Inter;fill:${NV}">Carte SIM détectée</text><rect x="10" y="52" width="164" height="10" rx="5" fill="${PL}"/><rect id="pbar" x="10" y="52" width="0" height="10" rx="5" fill="${GR}"/><g id="lok" opacity="0"><circle cx="20" cy="84" r="8" fill="${GR}"/><path d="M16 84l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/><text x="34" y="88" style="font:700 11px Inter;fill:${NV}">Ligne activée</text></g>`)}
+${scr('sB1',`${head('Paramétrage caméra IP')}${['Adresse IP','Flux vidéo','Enregistrement'].map((x,i)=>`<text x="10" y="${40+i*22}" style="font:600 10px Inter;fill:${NV}">${x}</text><g class="ck" opacity="0"><circle cx="164" cy="${36+i*22}" r="7" fill="${GR}"/><path d="M160 ${36+i*22}l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></g>`).join('')}<g id="img" opacity="0"><rect x="0" y="18" width="184" height="86" fill="#cfe0f5"/><path d="M0 104l50-40 40 30 30-20 64 30z" fill="${LT}"/><circle cx="150" cy="42" r="10" fill="#fff"/><text x="8" y="32" style="font:700 9px Inter;fill:${NV}">CAM 01 · EN DIRECT</text><circle cx="176" cy="28" r="4" fill="${RD}"/></g>`)}
+<g id="phone" transform="translate(470 150)"><rect width="30" height="46" rx="5" fill="${NV}"/><rect x="3" y="5" width="24" height="34" rx="2" fill="#fff"/><g id="sig" opacity="0"><rect x="7" y="27" width="3" height="6" fill="${GR}"/><rect x="12" y="23" width="3" height="10" fill="${GR}"/><rect x="17" y="19" width="3" height="14" fill="${GR}"/><text x="15" y="15" text-anchor="middle" style="font:700 7px Inter;fill:${NV}">4G</text></g></g>
+<g id="sim" transform="translate(540 120)"><rect width="18" height="24" rx="2" fill="${LT}" stroke="${NV}" stroke-width="1.5"/><rect x="4" y="8" width="10" height="9" rx="1" fill="#E9D9A6"/></g>
+<g id="cam" opacity="0" transform="translate(470 196)"><path d="M10-6h40" stroke="${NV}" stroke-width="2"/><rect x="0" y="-40" width="56" height="28" rx="12" fill="#fff" stroke="${NV}" stroke-width="2"/><circle cx="48" cy="-26" r="9" fill="${NV}"/><circle cx="48" cy="-26" r="4" fill="${LT}"/><rect x="22" y="-12" width="10" height="12" fill="${NV}"/><circle id="cled" cx="12" cy="-32" r="3" fill="${RD}"/><path d="M0-14q-40 10-110 10" fill="none" stroke="${BL}" stroke-width="2.5"/></g>
+${bub('b1','Ligne activée !',190,140,140)}${bub('b2','Image OK !',190,140,110)}</g>
+<g id="dC" opacity="0"><rect y="-80" width="600" height="400" fill="${PL}"/><rect y="252" width="600" height="70" fill="#fff" stroke="${LT}" stroke-width="2"/>
+<g transform="translate(110 180)"><rect width="120" height="72" rx="8" fill="${NV}"/><rect x="20" y="-8" width="80" height="10" rx="3" fill="#3a4152"/><rect x="18" y="28" width="84" height="6" rx="3" fill="#0d1322"/></g>
+<g id="lab" transform="translate(130 210)"><rect width="80" height="34" rx="3" fill="#fff" stroke="${NV}" stroke-width="1.5"/><text x="8" y="14" style="font:800 10px Inter;fill:${NV}">CAM 01</text><text x="8" y="27" style="font:600 8px Inter;fill:${BL}">Entrée · 192.168.1.21</text></g>
+<g transform="translate(380 252)"><rect x="0" y="-62" width="150" height="62" rx="26" fill="#fff" stroke="${NV}" stroke-width="2.5"/><circle cx="128" cy="-31" r="22" fill="${NV}"/><circle cx="128" cy="-31" r="10" fill="${LT}"/><g id="lab2" opacity="0"><rect x="22" y="-46" width="74" height="30" rx="3" fill="#fff" stroke="${NV}" stroke-width="1.5"/><text x="29" y="-33" style="font:800 9px Inter;fill:${NV}">CAM 01</text><text x="29" y="-22" style="font:600 7px Inter;fill:${BL}">Entrée · 192.168.1.21</text></g></g>
+${bub('b3','Étiquetée !',455,150,110)}</g>
+<g id="dD" opacity="0"><rect y="-80" width="600" height="400" fill="${PL}"/><rect y="262" width="600" height="60" fill="#fff" stroke="${LT}" stroke-width="2"/>
+<g transform="translate(230 262)"><path d="M0 0V-90H140V0Z" fill="${CB}" stroke="${CBd}" stroke-width="2"/>
+${[0,1,2].map(i=>`<g class="dc" transform="translate(${20+i*40} -150)"><rect width="34" height="18" rx="8" fill="#fff" stroke="${NV}" stroke-width="1.5"/><circle cx="28" cy="9" r="5" fill="${NV}"/></g>`).join('')}
+<path d="M0 -90H140V0H0Z" fill="${CB}" stroke="${CBd}" stroke-width="2" opacity=".0"/>
+<g id="fl" style="transform-box:fill-box;transform-origin:left bottom"><rect x="0" y="-130" width="70" height="40" fill="${CBd}" stroke="${CBd}"/></g>
+<g id="fr" style="transform-box:fill-box;transform-origin:right bottom"><rect x="70" y="-130" width="70" height="40" fill="${CBd}" stroke="${CBd}"/></g>
+<rect id="tape" x="62" y="-92" width="16" height="0" fill="#e9eef7" stroke="${LT}"/>
+<g id="ship" opacity="0"><rect x="30" y="-62" width="80" height="40" rx="3" fill="#fff" stroke="${NV}" stroke-width="1.5"/><text x="70" y="-45" text-anchor="middle" style="font:800 10px Inter;fill:${NV}">FRAGILE</text><text x="70" y="-31" text-anchor="middle" style="font:600 8px Inter;fill:${BL}">Site client · 3 caméras</text></g></g>
+${bub('b4','Prêt à partir !',300,140,130)}</g>
+<g id="dE" opacity="0"><rect y="-80" width="600" height="400" fill="${PL}"/><rect y="270" width="600" height="50" fill="${NV}" opacity=".9"/>${Array.from({length:12},(_,i)=>`<rect x="${i*60}" y="292" width="30" height="4" fill="#fff"/>`).join('')}
+<g id="box2" transform="translate(420 232)"><rect width="56" height="40" fill="${CB}" stroke="${CBd}" stroke-width="2"/><rect x="24" width="8" height="40" fill="#e9eef7"/></g>
+<g id="van" transform="translate(-260 160)"><ellipse cx="104" cy="114" rx="98" ry="6" fill="${NV}" opacity=".12"/><path d="M8 96V30Q8 20 20 20H130Q140 20 146 28L170 56Q194 60 198 68V96Z" fill="#fff" stroke="${NV}" stroke-width="2"/><path d="M8 70H198V82H8Z" fill="${BL}"/><path d="M134 30H140Q144 30 147 34L164 56H134Z" fill="${LT}"/><text x="66" y="58" text-anchor="middle" style="font:800 15px Archivo,Inter;fill:${NV}">Livraison</text><rect x="4" y="90" width="20" height="8" rx="3" fill="#3a3f4b"/><g class="wh"><circle cx="48" cy="100" r="15" fill="#23262e"/><circle cx="48" cy="100" r="8" fill="#c9ced8"/></g><g class="wh"><circle cx="160" cy="100" r="15" fill="#23262e"/><circle cx="160" cy="100" r="8" fill="#c9ced8"/></g></g>
+${bub('b5','Direction le site client',300,120,200)}</g>
+</svg><div class="bar2"><span>Ligne mobile</span><span>Paramétrage</span><span>Étiquetage</span><span>Mise en carton</span><span>Livraison</span><button type="button">Rejouer</button></div></div>`;
+const q=x=>box.querySelector(x),sv=q('svg'),steps=[...box.querySelectorAll('.bar2 span')];
+const cl=k=>Math.max(0,Math.min(1,k)),ez=k=>{k=cl(k);return k*k*(3-2*k)};
+const vis=(g,a,b,t)=>g.setAttribute('opacity',ez((t-a)/.5)*(1-ez((t-b)/.5)));
+const S=[0,5.5,11,15.5,20.5,26];const T=26;let t0=performance.now(),run=true;
+const ck=[...box.querySelectorAll('.ck')],dc=[...box.querySelectorAll('.dc')];
+function cam(t){const w=sv.clientWidth,h=sv.clientHeight;if(!w||!h||w>=h){sv.setAttribute('viewBox','0 0 600 320');return}
+const vh=335,vw=Math.min(600,Math.max(450,vh*w/h));const cx=t<S[2]?310:300;const x=Math.max(0,Math.min(600-vw,cx-vw/2));sv.setAttribute('viewBox',`${x.toFixed(1)} -15 ${vw.toFixed(1)} ${vh}`)}
+function render(t){cam(t);
+steps.forEach((s,i)=>s.classList.toggle('on',S[i]<=t&&t<S[i+1]));
+vis(q('#dA'),-1,S[2],t);vis(q('#dC'),S[2],S[3],t);vis(q('#dD'),S[3],S[4],t);vis(q('#dE'),S[4],T+2,t);
+// A : ligne mobile
+vis(q('#sA1'),.3,S[1],t);const sk=ez((t-.6)/1.4);q('#sim').setAttribute('transform',`translate(${540-sk*62} ${120+sk*46}) scale(${1-sk*.5})`);q('#sim').setAttribute('opacity',t<2.2?1:0);
+q('#pbar').setAttribute('width',164*ez((t-2)/1.8));q('#lok').setAttribute('opacity',ez((t-3.8)/.3));q('#sig').setAttribute('opacity',ez((t-3.9)/.3)*(1-ez((t-S[1])/.4)));
+q('#b1').setAttribute('opacity',(t>4&&t<5.3)?1:0);q('#phone').setAttribute('opacity',1-ez((t-S[1]+.2)/.4));
+// B : paramétrage
+vis(q('#sB1'),S[1],S[2]+1,t);q('#cam').setAttribute('opacity',ez((t-S[1])/.5));
+ck.forEach((c,i)=>c.setAttribute('opacity',ez((t-S[1]-1-i*.9)/.3)));
+const on=t>S[1]+3.8;q('#cled').setAttribute('fill',on?'#2fb36b':RD);q('#img').setAttribute('opacity',ez((t-S[1]-3.8)/.4));
+q('#b2').setAttribute('opacity',(t>S[1]+4&&t<S[2]-.2)?1:0);
+// C : étiquetage
+const lp=ez((t-S[2]-.5)/1.2),lf=ez((t-S[2]-2)/1.2);const lab=q('#lab');
+lab.setAttribute('transform',`translate(${130+lf*272} ${210-lp*44-lf*28+Math.sin(lf*3.14)*-60}) scale(${1-lf*.08})`);lab.setAttribute('opacity',t<S[2]+3.2?1:0);
+q('#lab2').setAttribute('opacity',t>=S[2]+3.2?1:0);q('#b3').setAttribute('opacity',(t>S[2]+3.4&&t<S[3]-.2)?1:0);
+// D : carton
+dc.forEach((c,i)=>{const k=ez((t-S[3]-.4-i*.7)/.6);c.setAttribute('transform',`translate(${20+i*40} ${-150+k*110})`);c.setAttribute('opacity',k>=1?0:1)});
+const cf=ez((t-S[3]-2.6)/.7);q('#fl').style.transform=`rotate(${(1-cf)*-110}deg)`;q('#fr').style.transform=`rotate(${(1-cf)*110}deg)`;
+q('#tape').setAttribute('height',ez((t-S[3]-3.2)/.4)*0);q('#ship').setAttribute('opacity',ez((t-S[3]-3.5)/.3));
+q('#b4').setAttribute('opacity',(t>S[3]+3.8&&t<S[4]-.2)?1:0);
+// E : livraison
+const va=ez((t-S[4]-.2)/1.4),vg=ez((t-S[4]-3)/1.6);const vx=-260+va*450+vg*520;q('#van').setAttribute('transform',`translate(${vx} 160)`);
+box.querySelectorAll('#van .wh').forEach((w,i)=>w.setAttribute('transform',`rotate(${(va+vg)*720} ${i?160:48} 100)`));
+const ld=ez((t-S[4]-1.8)/.8);q('#box2').setAttribute('transform',`translate(${420-ld*160} ${232-ld*40})`);q('#box2').setAttribute('opacity',ld>=1?0:1);
+q('#b5').setAttribute('opacity',(t>S[4]+.4&&t<S[4]+2.8)?1:0);}
+function frame(n){if(!run)return;requestAnimationFrame(frame);let t=(n-t0)/1000;if(t>T+1.5){t0=n;t=0}render(t)}
+q('.bar2 button').addEventListener('click',()=>{t0=performance.now()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){render(S[1]+4.5)}else requestAnimationFrame(frame);
+return {stop(){run=false}}}
+
 function dartyStory(box){
 const NV='#2A4775',BL='#3F61A7',PL='#DEE7F4',LT='#AAC8F0',YE='#F7C600',SK='#F0C9A4';
 const van=(drv)=>`<ellipse cx="104" cy="114" rx="98" ry="6" fill="${NV}" opacity=".12"/>
@@ -916,7 +993,7 @@ let cur3=null;
 const GAL=[['carte.jpg','Ma carte assemblée : ESP32, HX711, régulateur, RJ11'],['typon.jpg','Le typon conçu sous Proteus'],['montage.jpg','La carte câblée aux capteurs de poids et à l\'anémomètre'],['dessous.jpg','Le dessous de la carte, avec le MAX3232E'],['test-poids.jpg','Test de pesée : la valeur monte avec la pression'],['anemometre.jpg','Test de l\'anémomètre : la LED s\'allume quand l\'ILS se ferme']];
 const sheet=document.getElementById('sheet'),pan=document.getElementById('pan');let lastBtn=null;
 function openJob(k){const o=D[k];if(!o)return;
-cur3&&cur3.stop();cur3=null;const dg=document.getElementById('dg');document.getElementById('pgal').innerHTML=k==='aow'?'<div class="pgo"><a href="https://nrvxoff.github.io/AoW/" target="_blank" rel="noopener"><img src="img/aow-icone.png" alt="">Ouvrir le site du jeu</a></div>':k==='rap'?'<div class="gal">'+GAL.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')+'</div>':'';if(k==='darty'){cur3=dartyStory(dg)}else if(B3[k]&&window.THREE){dg.innerHTML='<div class="d3"></div>';requestAnimationFrame(()=>{cur3=scene3d(dg.firstChild,B3[k])})}else dg.innerHTML=k==='darty'?darty():net(o);
+cur3&&cur3.stop();cur3=null;const dg=document.getElementById('dg');document.getElementById('pgal').innerHTML=k==='aow'?'<div class="pgo"><a href="https://nrvxoff.github.io/AoW/" target="_blank" rel="noopener"><img src="img/aow-icone.png" alt="">Ouvrir le site du jeu</a></div>':k==='rap'?'<div class="gal">'+GAL.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')+'</div>':'';if(k==='darty'){cur3=dartyStory(dg)}else if(k==='delta'){cur3=deltaStory(dg)}else if(B3[k]&&window.THREE){dg.innerHTML='<div class="d3"></div>';requestAnimationFrame(()=>{cur3=scene3d(dg.firstChild,B3[k])})}else dg.innerHTML=k==='darty'?darty():net(o);
 document.getElementById('pk').textContent=o.k;document.getElementById('pt').textContent=o.t;document.getElementById('pr').textContent=o.r;document.getElementById('pd').textContent=o.d;
 document.getElementById('pl').innerHTML=o.l.map(x=>`<li>${x}</li>`).join('');
 const pn=document.getElementById('pn');pn.hidden=!o.x;pn.textContent=o.x||'';
