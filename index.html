@@ -682,23 +682,30 @@ const pulses=[...paths.map((pa,i)=>K.pulse(pa,.4,i*.25)),K.pulse(wave,.7,0,0x2fb
 const allTags=[...st.map(x=>x.tag).filter(Boolean),tc];allTags.forEach(d=>d.style.opacity=0);
 // légende d'étape
 const cap=document.createElement('div');cap.style.cssText='position:absolute;left:12px;right:68px;top:12px;margin:0 auto;max-width:560px;background:#fff;border:1px solid #AAC8F0;border-radius:12px;padding:10px 14px;font:500 14px/1.4 Inter;color:#2A4775;box-shadow:0 8px 24px -12px rgba(42,71,117,.4);transition:opacity .3s;display:flex;gap:10px;align-items:center';
-cap.innerHTML='<b style="background:#3F61A7;color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px">1</b><span></span>';K.el.appendChild(cap);const capN=cap.firstChild,capT=cap.lastChild;
-const btn=document.createElement('button');btn.type='button';btn.textContent='Refermer';btn.style.cssText='position:absolute;left:14px;bottom:10px;font:600 12px Inter;color:#2A4775;background:#fff;border:1px solid #AAC8F0;border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s';K.el.appendChild(btn);
-let state='closed',t0=0,tNow=0,shown=0;
-const setCap=(n,txt)=>{capN.textContent=n;capT.textContent=txt};
+cap.innerHTML='<b style="background:#3F61A7;color:#fff;border-radius:999px;min-width:26px;height:26px;padding:0 8px;white-space:nowrap;flex:none;display:grid;place-items:center;font-size:13px">1</b><span></span>';K.el.appendChild(cap);const capN=cap.firstChild,capT=cap.lastChild;
+cap.style.fontSize='15px';cap.style.lineHeight='1.45';
+const nav=document.createElement('div');nav.style.cssText='position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:2';
+const mk=(t,pri)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText=`min-height:46px;padding:0 16px;border-radius:12px;font:600 15px Inter;cursor:pointer;border:1.5px solid #3F61A7;${pri?'background:#3F61A7;color:#fff':'background:#fff;color:#2A4775'}`;return b};
+const bPrev=mk('‹ Précédent',0),bNext=mk('Suivant ›',1),btn=mk('Refermer',0);btn.style.borderColor='#AAC8F0';btn.style.fontSize='13px';btn.style.minHeight='40px';
+nav.append(btn,bPrev,bNext);K.el.appendChild(nav);
+const hlEl=K.el.querySelector('.hl');
+let state='closed',t0=0,tNow=0,n=0;
+const setCap=(m,txt)=>{capN.textContent=m;capT.textContent=txt};
 setCap('','Touchez la valise pour l\'ouvrir');capN.style.display='none';
-const open=()=>{if(state!=='closed')return;state='opening';t0=tNow;capN.style.display='';btn.style.opacity=1;btn.style.pointerEvents='auto'};
-const close=()=>{state='closing';t0=tNow};
+const show=()=>{if(n===0){setCap('','La valise est ouverte. Appuyez sur Suivant pour voir chaque élément.');capN.style.display='none'}else{capN.style.display='';setCap(n+'/'+st.length,st[n-1].txt)}
+bPrev.disabled=n===0;bPrev.style.opacity=n===0?.4:1;bNext.textContent=n>=st.length?'Recommencer':'Suivant ›'};
+const open=()=>{if(state!=='closed')return;state='open';t0=tNow;n=0;show();nav.style.opacity=1;nav.style.pointerEvents='auto';if(hlEl)hlEl.style.display='none'};
+const close=()=>{state='closing';t0=tNow;nav.style.opacity=0;nav.style.pointerEvents='none'};
 btn.addEventListener('click',close);
-const OPEN=1.4,STEP=1.6;
+bNext.addEventListener('click',()=>{n=n>=st.length?0:n+1;show()});bPrev.addEventListener('click',()=>{if(n>0){n--;show()}});
+st.forEach(x=>x.k=0);
 return {free:true,tap(){state==='closed'?open():null},pulses,tick(t){tNow=t;const e=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
-let lidK=0,n=0;
-if(state==='opening'||state==='open'){const d=t-t0;lidK=e(d/OPEN);n=d<OPEN?0:Math.min(st.length,1+Math.floor((d-OPEN)/STEP));if(n>=st.length)state='open';
-st.forEach((x,i)=>{const k=e((d-OPEN-i*STEP)/.5);x.g.scale.setScalar(Math.max(.001,k));x.g.position.y+=0;if(x.tag)x.tag.style.opacity=k>.5?1:0});
-if(n!==shown){shown=n;if(n>0)setCap(n,st[n-1].txt)}
-const on=n>=st.length;camLeds.forEach((l,i)=>l.material.color.setHex(on&&Math.sin(t*4+i)>-.6?0x2fb36b:0xE6533C));tc.style.opacity=n>=7?1:0;pulses.forEach((p,i)=>p.m.visible=i<4?n>=7:on);leds.forEach((l,i)=>l.visible=n>=2&&Math.sin(t*7+i*2)>-.4)}
-else if(state==='closing'){const d=t-t0;const k=1-e(d/1.2);lidK=Math.min(1,k);st.forEach(x=>{x.g.scale.setScalar(Math.max(.001,k));if(x.tag)x.tag.style.opacity=0});tc.style.opacity=0;pulses.forEach(p=>p.m.visible=false);camLeds.forEach(l=>l.material.color.setHex(0xE6533C));
-if(d>1.2){state='closed';shown=0;setCap('','Touchez la valise pour l\'ouvrir');capN.style.display='none';btn.style.opacity=0;btn.style.pointerEvents='none'}}
+let lidK=0;
+if(state==='open'){lidK=e((t-t0)/1.4);
+st.forEach((x,i)=>{const tg=i<n?1:0;x.k+=(tg-x.k)*.12;x.g.scale.setScalar(Math.max(.001,e(x.k)));if(x.tag)x.tag.style.opacity=(i===n-1)?1:0});
+const on=n>=st.length;camLeds.forEach((l,i)=>l.material.color.setHex(on&&Math.sin(t*4+i)>-.6?0x2fb36b:0xE6533C));tc.style.opacity=n===7?1:0;pulses.forEach((p,i)=>p.m.visible=i<4?n>=7:on);leds.forEach((l,i)=>l.visible=n>=2&&Math.sin(t*7+i*2)>-.4)}
+else if(state==='closing'){const d=t-t0;const k=1-e(d/1.2);lidK=Math.min(1,k);st.forEach(x=>{x.k=0;x.g.scale.setScalar(Math.max(.001,k));if(x.tag)x.tag.style.opacity=0});tc.style.opacity=0;pulses.forEach(p=>p.m.visible=false);camLeds.forEach(l=>l.material.color.setHex(0xE6533C));
+if(d>1.2){state='closed';n=0;setCap('','Touchez la valise pour l\'ouvrir');capN.style.display='none';if(hlEl)hlEl.style.display=''}}
 else{pulses.forEach(p=>p.m.visible=false);lidK=0}
 lid.rotation.x=-lidK*1.95;latchL.rotation.x=latchR.rotation.x=-Math.min(1,lidK*3)*.9}}}
 ,aow(K,root){
