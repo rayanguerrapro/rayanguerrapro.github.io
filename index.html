@@ -48,7 +48,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;color:var(--n);margin:0;line-heigh
 .skip{display:none;position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);background:none;border:0;color:var(--g);font:500 13px Inter;text-decoration:underline;cursor:pointer;min-height:36px}
 html.gate{overflow:hidden}html.gate body{overflow:hidden}
 .gate .hero .cue,.gate .rail,.gate .totop{opacity:0;pointer-events:none}
-@media(max-width:820px){.gate .hero .txt{opacity:0;pointer-events:none}.gate .view{height:70svh}}
+@media(max-width:820px){.gate .hero .txt{opacity:0;pointer-events:none}.gate .view{scale:1.38}.gate .view .status{right:15%}.gate .view .mark{opacity:0}}
 .gate .hint{background:var(--b);color:#fff;border-color:var(--b);font-weight:600;font-size:14px;padding:8px 14px}.gate .hint i{background:#fff}
 .hint.nudge{animation:nd .5s}@keyframes nd{25%{transform:translateX(calc(-50% - 7px))}75%{transform:translateX(calc(-50% + 7px))}}
 .totop{position:fixed;right:clamp(12px,2.4vw,28px);bottom:clamp(14px,3vh,28px);z-index:40;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;border:2px solid #fff;background:var(--n);color:#fff;font:600 16px Inter;cursor:pointer;box-shadow:0 14px 34px -12px rgba(42,71,117,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
@@ -58,7 +58,8 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 .totop:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 .hero .txt,.hero .cue{transition:opacity .6s}
 @media(max-width:820px){.gate .txt h1 span b,.gate .role,.gate .chips{animation:none}}
-.gate .skip{display:block}.gate #c3d{touch-action:none}
+.gate .skip{display:block}
+.view{transform-origin:50% 8%;transition:scale 1.1s cubic-bezier(.4,0,.2,1)}.gate #c3d{touch-action:none}
 
 #c3d:active{cursor:grabbing}
 .hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:13px;color:var(--b);background:var(--w);border:1px solid var(--c);border-radius:999px;padding:5px 12px;white-space:nowrap;transition:opacity .5s}
@@ -70,6 +71,11 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 .cue{display:flex;justify-content:center;padding:0 0 22px;position:relative;z-index:2}
 .cue a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--n);text-decoration:none;font-size:13px}
 .cue a i{width:22px;height:34px;border:1.5px solid var(--n);border-radius:12px;position:relative}
+.cue .swp,.cue .cl2{display:none}
+@media(pointer:coarse),(max-width:820px){.cue a i,.cue .cl1{display:none}.cue .swp,.cue .cl2{display:block}}
+.cue .sf{animation:swf 1.8s ease-in-out infinite}.cue .sa{animation:swa 1.8s ease-in-out infinite}
+@keyframes swf{0%,15%{transform:translateY(0);opacity:0}25%{opacity:1}70%{transform:translateY(-16px);opacity:1}90%,100%{transform:translateY(-16px);opacity:0}}
+@keyframes swa{0%,20%{opacity:.25}60%{opacity:1}100%{opacity:.25}}
 .cue a i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--b);animation:wheel 1.6s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 .blob{position:absolute;border-radius:50%;background:var(--c);opacity:.35;filter:blur(2px);z-index:0}
@@ -128,7 +134,7 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 <button class="skip" id="skip" type="button">Entrer sans badger</button>
 </div>
 </div>
-<div class="cue"><a href="#chiffres"><i></i>Défiler</a></div>
+<div class="cue"><a href="#chiffres"><i></i><svg class="swp" width="46" height="54" viewBox="0 0 46 54" aria-hidden="true"><rect x="9" y="3" width="28" height="48" rx="6" fill="#fff" stroke="#2A4775" stroke-width="2"/><rect x="13" y="9" width="20" height="34" rx="2" fill="#DEE7F4"/><path class="sa" d="M23 32V16m-5 5 5-5 5 5" fill="none" stroke="#3F61A7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="sf"><path d="M25 50V36a3 3 0 0 1 6 0v9l5 1.5a4 4 0 0 1 2.8 4.6L38 54H26z" fill="#F0C9A4" stroke="#2A4775" stroke-width="1.8" stroke-linejoin="round"/></g></svg><span class="cl1">Défiler</span><span class="cl2">Glissez vers le haut</span></a></div>
 </header>
 
 <style>
@@ -331,7 +337,7 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 </div>
 </section>
 <style>
-.rap{position:relative;height:400vh}
+.rap{position:relative;height:500vh}
 .rap .pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(180deg,#DEE7F4 0%,#F4F7FC 70%,#fff 100%)}
 .rap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rap .tg{position:absolute;left:0;top:0;transform:translate(-50%,-130%);background:#fff;border:1px solid var(--c);color:var(--n);font:600 12px Inter;padding:4px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px -6px rgba(42,71,117,.35);opacity:0;transition:opacity .35s}
@@ -371,7 +377,7 @@ html.gate{overflow:hidden}html.gate body{overflow:hidden}
 <canvas id="rapc" aria-label="Scène 3D : un rapace survole une ville et se pose sur une aire connectée"></canvas>
 <div class="rhead"><small>Projet de BTS, 2020 à 2021</small><b>Aire Rapaces</b><button class="rtop" id="rbtn" type="button">Voir le projet<i aria-hidden="true"></i></button></div>
 <div class="rcap" id="rcap"><h3 id="rct"></h3><p id="rcp"></p></div>
-<div class="rprog" aria-hidden="true"><i id="rfill"></i><b style="top:0%"></b><b style="top:25%"></b><b style="top:50%"></b><b style="top:74%"></b><b class="end" style="top:100%"></b><span>Fin</span></div>
+<div class="rprog" aria-hidden="true"><i id="rfill"></i><b style="top:0%"></b><b style="top:20%"></b><b style="top:40%"></b><b style="top:58%"></b><b style="top:76%"></b><b class="end" style="top:100%"></b><span>Fin</span></div>
 <button class="rbig" id="rbig" type="button" tabindex="-1">Voir le projet en détail<small>Photos, carte et explications</small></button>
 <span class="demo">Valeurs affichées : démonstration</span>
 </div>
@@ -1078,7 +1084,7 @@ S.add(new THREE.Mesh(new THREE.TubeGeometry(cpath,80,.03,6,false),mat(navy)));
 const lpts=[[.55,6.1,.55],[.8,6.1,.55],[.8,6.1,-.5],[.9,6.4,-.6]].map(p=>new THREE.Vector3(...p));const lpath=new THREE.CurvePath();for(let i=0;i<lpts.length-1;i++)lpath.add(new THREE.LineCurve3(lpts[i],lpts[i+1]));S.add(new THREE.Mesh(new THREE.TubeGeometry(lpath,30,.022,6,false),mat(navy)));
 const pulses=[0,.33,.66].map(ph=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),new THREE.MeshBasicMaterial({color:blue}));S.add(m);return {m,ph,p:cpath}}).concat([0,.5].map(ph=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0x2fb36b}));S.add(m);return {m,ph,p:lpath}}));
 // écran du rez-de-chaussée
-const scr=document.createElement('canvas');scr.width=320;scr.height=210;const sx=scr.getContext('2d');const stex=new THREE.CanvasTexture(scr);
+const scr=document.createElement('canvas');scr.width=640;scr.height=420;const sx=scr.getContext('2d');sx.scale(2,2);const stex=new THREE.CanvasTexture(scr);
 function drawScr(t){const v=[['Poids du nid',(1.18+Math.sin(t*.7)*.04).toFixed(2)+' kg'],['Vent',Math.round(17+Math.sin(t*1.3)*5)+' km/h'],['Luminosité',(12400+Math.round(Math.sin(t*.4)*600)).toLocaleString('fr-FR')+' lux'],['Température',(21+Math.sin(t*.2)).toFixed(1)+' °C'],['Humidité',Math.round(54+Math.sin(t*.3)*3)+' %']];
 sx.fillStyle='#2A4775';sx.fillRect(0,0,320,210);sx.fillStyle='#AAC8F0';sx.font='600 17px Inter,sans-serif';sx.fillText('Aire Rapaces, en direct',16,30);v.forEach(([k,x],i)=>{sx.fillStyle='#DEE7F4';sx.font='500 16px Inter,sans-serif';sx.fillText(k,16,64+i*30);sx.fillStyle='#fff';sx.font='700 17px Inter,sans-serif';sx.textAlign='right';sx.fillText(x,304,64+i*30);sx.textAlign='left'});stex.needsUpdate=true}
 const kio=new THREE.Group();kio.position.set(1.05,0,2.6);S.add(kio);
@@ -1101,7 +1107,7 @@ const pcb=new THREE.Group();pcb.position.set(0,11.6,0);pcb.scale.setScalar(.001)
 const PC=buildPCB(pcb);const parts=PC.parts;
 // étiquettes
 const tags=[];const tag=(t,v)=>{const d=document.createElement('span');d.className='tg';d.textContent=t;pin.appendChild(d);const o={d,v:new THREE.Vector3(...v),on:false};tags.push(o);return o};
-const T={nest:tag('Aire de nidification',[0,6.6,0]),cells:tag('4 jauges de contrainte',[-.55,6.1,.6]),ane:tag('Anémomètre',[1.05,8.0,-.85]),box:tag('Ma carte ESP32',[1.05,6.85,-.72]),scr:tag('Centrale et affichage',[1.05,2.15,2.6]),
+const T={nest:tag('Aire de nidification',[0,6.6,0]),cells:tag('4 jauges de contrainte',[-.55,6.1,.6]),ane:tag('Anémomètre',[1.05,8.0,-.85]),box:tag('Ma carte ESP32',[1.05,6.85,-.72]),scr:tag('Écran d\'affichage',[1.05,2.1,2.6]),
 };
 PC.labels.forEach((l,i)=>T['p'+i]=tag(l[0],[l[1],11.6+l[2],l[3]]));
 // textes
@@ -1109,10 +1115,11 @@ const steps=[
 {h:'Le problème',p:"En ville, pigeons et rongeurs prolifèrent : il manque des prédateurs. La LPO réintroduit des rapaces au milieu des immeubles."},
 {h:"L'aire connectée",p:"Sur le toit, une aire de nidification équipée de capteurs mesure les conditions idéales pour le nichage."},
 {h:'Mes mesures',p:"Ma partie : le poids du nid avec 4 jauges de contrainte et un HX711, la vitesse du vent avec un anémomètre. Tout part en RS232 vers la centrale d'acquisition des étudiants SN-IR."},
+{h:"L'affichage",p:"Les mesures partent par câble jusqu'à la centrale d'acquisition. Ici, un exemple d'écran qui les affiche en direct : poids du nid, vent, luminosité, température et humidité."},
 {h:'Ma carte électronique',p:"Conçue de A à Z sous Proteus : schéma, typon, empreinte du HX711 créée moi-même. Puis assemblée, soudée, programmée sous Arduino et testée à l'oscilloscope."}];
 const rct=document.getElementById('rct'),rcp=document.getElementById('rcp'),bars=[...sec.querySelectorAll('.rprog b')],rfill=document.getElementById('rfill'),rbig=document.getElementById('rbig');let curStep=-1;
 // caméra
-const KF=[[0,[21,17,23],[0,3,0]],[.28,[14,12.5,16],[0,5,0]],[.46,[5.4,8.6,6.6],[0,6.3,0]],[.66,[2.9,7.5,3.4],[.3,6.6,0]],[.82,[.5,15.4,5.2],[0,11.5,0]],[1,[.5,15.4,5.2],[0,11.5,0]]];
+const KF=[[0,[21,17,23],[0,3,0]],[.2,[14,12.5,16],[0,5,0]],[.36,[5.4,8.6,6.6],[0,6.3,0]],[.52,[2.9,7.5,3.4],[.3,6.6,0]],[.66,[2.0,2.1,5.9],[1.05,1.5,2.6]],[.73,[2.0,2.1,5.9],[1.05,1.5,2.6]],[.9,[.5,15.4,5.2],[0,11.5,0]],[1,[.5,15.4,5.2],[0,11.5,0]]];
 const sm3=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
 const P=new THREE.Vector3(),L=new THREE.Vector3(),tv=new THREE.Vector3();
 let prog=0,vis=false,t0=performance.now(),lt=0,idle=0;
@@ -1127,25 +1134,25 @@ function frame(n){requestAnimationFrame(frame);if(!vis)return;const t=(n-t0)/100
 const r=sec.getBoundingClientRect();prog=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
 camAt(prog,t);
 // oiseau
-const dt=Math.min(.05,t-lt);lt=t;const land=sm3(prog/.3);idle+=dt*.32*(1-land);
+const dt=Math.min(.05,t-lt);lt=t;const land=sm3(prog/.24);idle+=dt*.32*(1-land);
 const spi=k=>{const a=idle+k*Math.PI*2,r=7.5*(1-k),h=10+(1-k)*Math.sin(t*.8)*.5;return new THREE.Vector3(Math.cos(a)*r,h+(nestP.y-10)*k,Math.sin(a)*r)};
 const pos=land>=1?nestP.clone():spi(land);bird.position.copy(pos);
 if(land<.97){bird.lookAt(spi(Math.min(1,land+.035)))}else{bird.rotation.set(0,-.6,0)}
 const flap=land<.95?Math.sin(t*(land>.6?12:7))*(.65-.3*land):.0;const fold=sm3((land-.9)/.1);wr.rotation.z=flap-fold*.2;wl.rotation.z=-flap+fold*.2;wr.rotation.y=-fold*1.2;wl.rotation.y=fold*1.2;
 // anémomètre et données
 ane.rotation.y=t*4;eled.visible=Math.sin(t*6)>-.3;
-pulses.forEach(q=>{q.m.position.copy(q.p.getPointAt(((t*.35+q.ph)%1)));q.m.visible=prog>.5&&prog<.84});
+pulses.forEach(q=>{q.m.position.copy(q.p.getPointAt(((t*.35+q.ph)%1)));q.m.visible=prog>.42&&prog<.77});
 if(Math.floor(t*2)!==frame.k){frame.k=Math.floor(t*2);drawScr(t)}
 // carte
-const pk=sm3((prog-.72)/.1);pcb.scale.setScalar(Math.max(.001,pk));pcb.rotation.y=Math.sin(t*.4)*.12;
-parts.forEach((g,i)=>g.scale.setScalar(Math.max(.001,sm3((prog-.79-i*.028)/.04))));
+const pk=sm3((prog-.79)/.07);pcb.scale.setScalar(Math.max(.001,pk));pcb.rotation.y=Math.sin(t*.4)*.12;
+parts.forEach((g,i)=>g.scale.setScalar(Math.max(.001,sm3((prog-.85-i*.02)/.03))));
 // étiquettes
-const show={nest:prog>.4&&prog<.7,cells:prog>.52&&prog<.76,ane:prog>.52&&prog<.76,box:prog>.55&&prog<.76,scr:prog>.42&&prog<.7};PC.labels.forEach((l,i)=>show['p'+i]=prog>.82+i*.017&&!(innerWidth<700&&(i==4||i==6||i==8)));
+const show={nest:prog>.3&&prog<.56,cells:prog>.42&&prog<.58,ane:prog>.42&&prog<.58,box:prog>.45&&prog<.58,scr:prog>.62&&prog<.76};PC.labels.forEach((l,i)=>show['p'+i]=prog>.87+i*.012&&!(innerWidth<700&&(i==4||i==6||i==8)));
 const w=cv.clientWidth,h=cv.clientHeight;
 Object.entries(T).forEach(([k,o])=>{const on=!!show[k];o.d.style.opacity=on?1:0;if(!on)return;tv.copy(o.v);if(/^p\d/.test(k)){tv.sub(pcb.position).applyAxisAngle(new THREE.Vector3(0,1,0),pcb.rotation.y).add(pcb.position)}tv.project(C);o.d.style.left=((tv.x+1)/2*w)+'px';o.d.style.top=((1-tv.y)/2*h)+'px'});
 // légende
-const si=prog<.25?0:prog<.5?1:prog<.74?2:3;if(si!==curStep){curStep=si;rct.textContent=steps[si].h;rcp.textContent=steps[si].p}
-rfill.style.height=(prog*100)+'%';const bk=[0,.25,.5,.74,.97];bars.forEach((x,i)=>x.classList.toggle('on',prog>=bk[i]-.001));const big=prog>.9;if(big!==rbig.classList.contains('on')){rbig.classList.toggle('on',big);rbig.tabIndex=big?0:-1}
+const si=prog<.2?0:prog<.4?1:prog<.58?2:prog<.76?3:4;if(si!==curStep){curStep=si;rct.textContent=steps[si].h;rcp.textContent=steps[si].p}
+rfill.style.height=(prog*100)+'%';const bk=[0,.2,.4,.58,.76,.97];bars.forEach((x,i)=>x.classList.toggle('on',prog>=bk[i]-.001));const big=prog>.95;if(big!==rbig.classList.contains('on')){rbig.classList.toggle('on',big);rbig.tabIndex=big?0:-1}
 R.render(S,C)}
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(sec);
 requestAnimationFrame(frame);
@@ -1230,14 +1237,14 @@ addEventListener('touchmove',e=>{if(gate&&!e.target.closest('#c3d')){e.preventDe
 addEventListener('keydown',e=>{if(gate&&['ArrowDown','PageDown',' ','End','ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('button,a')){e.preventDefault();nudge()}});
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.3),np=new THREE.Vector2(),hitP=new THREE.Vector3(),ringW=new THREE.Vector3(),tmp=new THREE.Vector3();
 const cardPos=new THREE.Vector3(),grab=new THREE.Vector3();
-function rest(){const w=cv.clientWidth,h=cv.clientHeight;return w<h?new THREE.Vector3(.95,-2.35,1.6):new THREE.Vector3(2.15,-1.3,1.6)}
+function rest(){const w=cv.clientWidth,h=cv.clientHeight;return w<h?new THREE.Vector3(.95,-2.35,1.6):new THREE.Vector3(1.95,-1.25,1.6)}
 cardPos.copy(rest());
 function toPlane(e){const r=cv.getBoundingClientRect();np.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(np,C);return ray.ray.intersectPlane(plane,hitP)}
 function nearCard(e){const r=cv.getBoundingClientRect();tmp.copy(card.position).project(C);const x=(tmp.x+1)/2*r.width+r.left,y=(1-tmp.y)/2*r.height+r.top;return Math.hypot(e.clientX-x,e.clientY-y)<Math.max(70,r.width*.2)}
 cv.addEventListener('pointerdown',e=>{lastAct=performance.now();if(!ok&&(nearCard(e)||gate)){mode='card';if(toPlane(e))grab.copy(cardPos).sub(hitP);if(gate&&!nearCard(e))grab.set(0,0,0)}else{mode='rot'}drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;lastAct=performance.now();if(mode==='card'){if(toPlane(e)){cardPos.copy(hitP).add(grab);hint.style.opacity=0}}else{const dx=e.clientX-lx,dy=e.clientY-ly;vy=dx*.006;vx=dy*.004;ry+=vy;rx+=vx}lx=e.clientX;ly=e.clientY});
 const up=()=>{drag=false;if(mode==='card'&&!ok)cardPos.copy(rest());mode=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-let lw=0,lh=0;function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(Math.abs(w-lw)<2&&Math.abs(h-lh)<2))return;lw=w;lh=h;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w<500?12.5:11;rig.position.y=w<h?.75:0;C.updateProjectionMatrix();if(!drag&&!ok)cardPos.copy(rest());R.render(S,C)}
+let lw=0,lh=0,baseZ=11,zAmt=.22,zk=gate?1:0;function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(Math.abs(w-lw)<2&&Math.abs(h-lh)<2))return;lw=w;lh=h;R.setSize(w,h,false);C.aspect=w/h;baseZ=w<500?12.5:11;zAmt=w<h?0:.22;C.position.z=baseZ*(1-zAmt*zk);rig.position.y=w<h?.75:0;C.updateProjectionMatrix();if(!drag&&!ok)cardPos.copy(rest());R.render(S,C)}
 const ro=new ResizeObserver(size);ro.observe(cv);
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 const shown=cardPos.clone();
@@ -1246,6 +1253,7 @@ requestAnimationFrame(frame);if(!vis)return;
 const dt=Math.min(.05,(n-last)/1000);last=n;const t=(n-t0)/1000;
 if(!(drag&&mode==='rot')){vx*=.92;vy*=.92;ry+=vy;if(!reduce)ry+=(-.3+.18*Math.sin(t*.45)-ry)*.03;rx+=vx;rx+=(-.12-rx)*.03}
 rx=Math.max(-.7,Math.min(.7,rx));
+zk+=((gate?1:0)-zk)*Math.min(1,dt*2.2);C.position.z=baseZ*(1-zAmt*zk);
 rig.rotation.set(rx,ry,0);
 ring.getWorldPosition(ringW);
 // badge
@@ -1265,7 +1273,7 @@ size();requestAnimationFrame(frame);
 </script>
 <button class="totop" id="totop" type="button" aria-label="Revenir en haut de la page"><i aria-hidden="true"></i>Haut de page</button>
 <script>
-(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f();
+(()=>{const b=document.getElementById('totop');const rp=document.getElementById('rapaces');const f=()=>{const r=rp&&rp.getBoundingClientRect();const inR=r&&r.top<=1&&r.bottom>=innerHeight-1;b.classList.toggle('on',scrollY>innerHeight*.9&&!inR)};addEventListener('scroll',f,{passive:true});f();
 b.addEventListener('click',()=>{const l=window.__lenis;if(l)l.scrollTo(0,{duration:1.4});else scrollTo({top:0,behavior:'smooth'})})})();
 </script>
 <style>
